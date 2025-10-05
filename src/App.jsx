@@ -3,8 +3,159 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
-import { ChevronLeft, ChevronRight, X, ExternalLink, Linkedin, Home, Briefcase, Users, ChevronDown, Heart, Mail, CheckCircle, TrendingUp, Building, Rocket } from 'lucide-react'
+import { ChevronLeft, ChevronRight, X, ExternalLink, Linkedin, Home, Briefcase, Users, ChevronDown, Heart, Mail, CheckCircle, TrendingUp, Building, Rocket, Smartphone, Wifi, Clock, AlertCircle, Minus, BarChart3, RefreshCw, Download } from 'lucide-react'
+
+
 import './App.css'
+
+// Import videos
+import sleekInteriorsLoop from './assets/sleek_interiors_loop.mp4'
+
+// Enhanced Hybrid Popup Component with Video Background
+const HybridPopup = () => {
+  const [isVisible, setIsVisible] = useState(false)
+  const [isEasterEgg, setIsEasterEgg] = useState(false)
+  const [keyBuffer, setKeyBuffer] = useState('')
+  const [videoLoaded, setVideoLoaded] = useState(false)
+
+  // Show popup after 10 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsVisible(true)
+    }, 10000)
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  // Easter egg keyboard listener
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      const newBuffer = (keyBuffer + e.key.toLowerCase()).slice(-10)
+      setKeyBuffer(newBuffer)
+      
+      if (newBuffer.includes('vishen') || newBuffer.includes('mindvalley')) {
+        setIsEasterEgg(true)
+        if (!isVisible) {
+          setIsVisible(true)
+        }
+      }
+    }
+
+    window.addEventListener('keypress', handleKeyPress)
+    return () => window.removeEventListener('keypress', handleKeyPress)
+  }, [keyBuffer, isVisible])
+
+  const handleVideoLoad = () => {
+    setVideoLoaded(true)
+  }
+
+  if (!isVisible) return null
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ x: 400, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        exit={{ x: 400, opacity: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className={`fixed bottom-6 right-6 w-80 h-48 rounded-xl overflow-hidden shadow-2xl z-50 ${
+          isEasterEgg ? 'ring-2 ring-purple-500' : ''
+        }`}
+      >
+        {/* Enhanced Video Background */}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          onLoadedData={handleVideoLoad}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+            videoLoaded ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <source src={sleekInteriorsLoop} type="video/mp4" />
+        </video>
+        
+        {/* Video Loading Fallback */}
+        {!videoLoaded && (
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+            <div className="animate-pulse text-white/70">Loading...</div>
+          </div>
+        )}
+
+        {/* Enhanced Overlay with Better Video Integration */}
+        <div className={`absolute inset-0 backdrop-blur-[1px] ${
+          isEasterEgg 
+            ? 'bg-gradient-to-br from-purple-900/75 via-black/50 to-purple-800/75' 
+            : 'bg-gradient-to-br from-black/60 via-black/40 to-black/60'
+        }`} />
+
+        {/* Content */}
+        <div className="relative h-full flex flex-col justify-between p-6 text-white">
+          {/* Close Button */}
+          <button
+            onClick={() => setIsVisible(false)}
+            className="absolute top-3 right-3 w-6 h-6 flex items-center justify-center rounded-full bg-white/20 hover:bg-white/30 transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+
+          {/* Text Content */}
+          <div className="mt-4">
+            <h3 className={`text-lg font-semibold mb-2 ${
+              isEasterEgg ? 'text-purple-200' : 'text-white'
+            }`}>
+              {isEasterEgg ? 'For visionary minds like yours...' : 'Experience Hybrid Living'}
+            </h3>
+            <p className="text-sm opacity-90">
+              {isEasterEgg 
+                ? 'Discover spaces that evolve with consciousness' 
+                : 'See how our spaces transform with your lifestyle'
+              }
+            </p>
+          </div>
+
+          {/* CTA Button with Frosted Glass Effect */}
+          <button className={`w-full py-2.5 px-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 backdrop-blur-md border border-white/30 ${
+            isEasterEgg
+              ? 'bg-purple-600/70 hover:bg-purple-700/80 text-white shadow-lg hover:shadow-purple-500/25'
+              : 'bg-blue-600/70 hover:bg-blue-700/80 text-white shadow-lg hover:shadow-xl'
+          }`}>
+            <div className="flex items-center justify-center gap-2">
+              <Heart className="w-4 h-4" />
+              <span className="text-sm">Join the Waitlist</span>
+            </div>
+          </button>
+        </div>
+
+        {/* Easter Egg Sparkles */}
+        {isEasterEgg && (
+          <div className="absolute inset-0 pointer-events-none">
+            {[...Array(6)].map((_, i) => (
+              <motion.div
+                key={i}
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ 
+                  scale: [0, 1, 0],
+                  opacity: [0, 1, 0],
+                  x: Math.random() * 300,
+                  y: Math.random() * 180
+                }}
+                transition={{
+                  duration: 2,
+                  delay: i * 0.3,
+                  repeat: Infinity,
+                  repeatDelay: 3
+                }}
+                className="absolute w-2 h-2 bg-purple-400 rounded-full"
+              />
+            ))}
+          </div>
+        )}
+      </motion.div>
+    </AnimatePresence>
+  )
+}
 
 // Import images - using correct file paths from assets
 import heroImage from './assets/ChatGPTImageAug6,2025,04_30_49PM.png'
@@ -60,10 +211,10 @@ import futureConcept12 from './assets/ChatGPTImageAug1,2025,11_17_23PM.png'
 // 3D model video
 import modelVideo from './assets/hybrid_prototype_model_loop.mp4'
 
-// Splash page videos
-import tranquilSanctuaryVideo from './assets/tranquil_sanctuary_loop.mp4'
-import sleekInteriorsVideo from './assets/sleek_interiors_loop.mp4'
-import nightFacadeVideo from './assets/night_facade_loop.mp4'
+// Splash page videos - Updated with new anime/DBZ style loops
+import landscapeSanctuaryVideo from '/dbz_landscape_sanctuary_loop.mp4'
+import officeSpaceVideo from '/dbz_office_space_loop.mp4'
+import hybridGymVideo from '/anime_gym_loop.mp4'
 
 // Enhanced Particle Field Component with More Twinkles (from Public Deck)
 const ParticleField = () => {
@@ -178,22 +329,353 @@ const ParticleField = () => {
   )
 }
 
-// Scroll Down Indicator Component
-const ScrollDownIndicator = () => {
+
+
+// FlowLight Section Component
+const FlowLightSection = () => {
+  const [spaces, setSpaces] = useState({
+    kitchen: { status: 'green', user: null, lastUpdated: '2 mins ago' },
+    gym: { status: 'amber', user: 'Alex', lastUpdated: '5 mins ago' },
+    meditation: { status: 'red', user: 'Sarah', lastUpdated: '10 mins ago' }
+  })
+
+  const [notifications, setNotifications] = useState([])
+
+  const spaceConfig = {
+    kitchen: {
+      name: 'Kitchen',
+      icon: '🍳',
+      description: 'Shared cooking and dining space'
+    },
+    gym: {
+      name: 'Gym',
+      icon: '💪',
+      description: 'Fitness and workout area'
+    },
+    meditation: {
+      name: 'Meditation Room',
+      icon: '🧘',
+      description: 'Quiet space for mindfulness'
+    }
+  }
+
+  const statusConfig = {
+    red: {
+      label: 'Occupied - Prefer Privacy',
+      color: 'bg-red-500',
+      textColor: 'text-red-700',
+      bgColor: 'bg-red-50',
+      borderColor: 'border-red-200',
+      icon: AlertCircle
+    },
+    amber: {
+      label: 'Soft Use - Open',
+      color: 'bg-amber-500',
+      textColor: 'text-amber-700',
+      bgColor: 'bg-amber-50',
+      borderColor: 'border-amber-200',
+      icon: Minus
+    },
+    green: {
+      label: 'Free',
+      color: 'bg-green-500',
+      textColor: 'text-green-700',
+      bgColor: 'bg-green-50',
+      borderColor: 'border-green-200',
+      icon: CheckCircle
+    }
+  }
+
+  const updateSpaceStatus = (spaceId, newStatus) => {
+    const space = spaceConfig[spaceId]
+    const statusLabel = statusConfig[newStatus].label
+    
+    setSpaces(prev => ({
+      ...prev,
+      [spaceId]: {
+        ...prev[spaceId],
+        status: newStatus,
+        lastUpdated: 'Just now'
+      }
+    }))
+
+    // Add notification
+    const notification = {
+      id: Date.now(),
+      message: `${space.name} updated to "${statusLabel}"`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    }
+
+    setNotifications(prev => [notification, ...prev.slice(0, 2)])
+
+    // Remove notification after 3 seconds
+    setTimeout(() => {
+      setNotifications(prev => prev.filter(n => n.id !== notification.id))
+    }, 3000)
+  }
+
   return (
-    <motion.div
-      className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white cursor-pointer"
-      animate={{ y: [0, 10, 0] }}
-      transition={{ duration: 2, repeat: Infinity }}
-      onClick={() => {
-        document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' })
-      }}
+    <motion.section 
+      className="py-20 px-6 max-w-6xl mx-auto snap-start"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="flex flex-col items-center">
-        <span className="text-sm mb-2 opacity-80">Scroll to explore</span>
-        <ChevronDown className="w-6 h-6" />
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="text-center mb-12"
+      >
+        <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
+          <Wifi className="w-8 h-8 text-blue-600" />
+        </div>
+        <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+          FlowLight System
+        </h2>
+        <p className="text-lg opacity-90 max-w-3xl mx-auto leading-relaxed">
+          Experience our smart space management system. Click the buttons below to see how tenants can communicate space availability in real-time.
+        </p>
+      </motion.div>
+
+      {/* Interactive Demo */}
+      <div className="max-w-4xl mx-auto">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            {Object.entries(spaces).map(([spaceId, space]) => {
+              const config = spaceConfig[spaceId]
+              const status = statusConfig[space.status]
+              const StatusIcon = status.icon
+
+              return (
+                <motion.div
+                  key={spaceId}
+                  className={`p-6 rounded-xl border-2 ${status.bgColor} ${status.borderColor}`}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <div className="text-center mb-4">
+                    <div className="text-3xl mb-2">{config.icon}</div>
+                    <h3 className="font-semibold text-gray-900">{config.name}</h3>
+                    <p className="text-sm text-gray-600">{config.description}</p>
+                  </div>
+
+                  <div className={`flex items-center justify-center mb-4 p-2 rounded-lg ${status.bgColor}`}>
+                    <StatusIcon className={`w-4 h-4 mr-2 ${status.textColor}`} />
+                    <span className={`text-sm font-medium ${status.textColor}`}>
+                      {status.label}
+                    </span>
+                  </div>
+
+                  <div className="flex gap-1 justify-center">
+                    {['green', 'amber', 'red'].map((statusType) => (
+                      <button
+                        key={statusType}
+                        onClick={() => updateSpaceStatus(spaceId, statusType)}
+                        className={`w-8 h-8 rounded-full border-2 transition-all ${
+                          space.status === statusType
+                            ? `${statusConfig[statusType].color} border-gray-400 scale-110`
+                            : `${statusConfig[statusType].color} opacity-50 border-gray-300 hover:opacity-75`
+                        }`}
+                        title={statusConfig[statusType].label}
+                      />
+                    ))}
+                  </div>
+
+                  <div className="text-xs text-gray-500 text-center mt-3">
+                    Updated {space.lastUpdated}
+                  </div>
+                </motion.div>
+              )
+            })}
+          </div>
+
+          {/* Notifications */}
+          <AnimatePresence>
+            {notifications.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                className="bg-blue-50 border border-blue-200 rounded-lg p-4"
+              >
+                <h4 className="font-semibold text-blue-900 mb-2">Recent Updates</h4>
+                {notifications.map((notification) => (
+                  <motion.div
+                    key={notification.id}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 20 }}
+                    className="text-sm text-blue-700 flex justify-between items-center py-1"
+                  >
+                    <span>{notification.message}</span>
+                    <span className="text-xs text-blue-500">{notification.timestamp}</span>
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Features */}
+        <div className="grid md:grid-cols-3 gap-6 mt-12">
+          <div className="text-center">
+            <Smartphone className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold mb-2">Mobile Integration</h4>
+            <p className="text-sm text-gray-600">Control via smartphone app or physical Flowport device</p>
+          </div>
+          <div className="text-center">
+            <Clock className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold mb-2">Auto Reset</h4>
+            <p className="text-sm text-gray-600">Spaces automatically return to 'available' after set time</p>
+          </div>
+          <div className="text-center">
+            <Users className="w-8 h-8 text-blue-600 mx-auto mb-3" />
+            <h4 className="font-semibold mb-2">Community Harmony</h4>
+            <p className="text-sm text-gray-600">Reduces conflicts and improves shared space experience</p>
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </motion.section>
+  )
+}
+
+// Investor Insights Section Component
+const InvestorInsightsSection = () => {
+  const [selectedOption, setSelectedOption] = useState('')
+  const [hasVoted, setHasVoted] = useState(false)
+  const [statistics, setStatistics] = useState({
+    total_votes: 127,
+    options: [
+      { option: 'Strong ROI potential (8-12% returns)', percentage: 45, votes: 57 },
+      { option: 'Market differentiation through design', percentage: 28, votes: 36 },
+      { option: 'Scalable business model', percentage: 18, votes: 23 },
+      { option: 'Technology integration (FlowLight)', percentage: 9, votes: 11 }
+    ]
+  })
+
+  const question = "What aspect of Hybrid Homes excites you most as an investor?"
+
+  const handleVote = (option) => {
+    if (hasVoted) return
+    
+    setSelectedOption(option)
+    setHasVoted(true)
+    
+    // Simulate vote update
+    setStatistics(prev => ({
+      ...prev,
+      total_votes: prev.total_votes + 1,
+      options: prev.options.map(opt => 
+        opt.option === option 
+          ? { ...opt, votes: opt.votes + 1, percentage: Math.round(((opt.votes + 1) / (prev.total_votes + 1)) * 100) }
+          : { ...opt, percentage: Math.round((opt.votes / (prev.total_votes + 1)) * 100) }
+      )
+    }))
+  }
+
+  return (
+    <motion.section
+      className="py-20 px-6 bg-gray-50 snap-start"
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8 }}
+      viewport={{ once: true }}
+    >
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-purple-100 rounded-full mb-6">
+            <BarChart3 className="w-8 h-8 text-purple-600" />
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">
+            Investor Insights
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Help us understand what resonates most with investors like you. Your input shapes our pitch and strategy.
+          </p>
+        </div>
+
+        {/* Live Statistics */}
+        <div className="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-6 mb-8 border border-purple-200">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <Users className="w-6 h-6 text-purple-600" />
+              <span className="font-semibold text-purple-900">
+                {statistics.total_votes} investors have shared their insights
+              </span>
+            </div>
+          </div>
+          
+          {statistics.total_votes > 0 && (
+            <div className="text-sm text-purple-700">
+              <strong>Top choice:</strong> {statistics.options[0]?.option} ({statistics.options[0]?.percentage}%)
+            </div>
+          )}
+        </div>
+
+        {/* Poll Question */}
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-8">
+          <h3 className="text-xl font-semibold text-gray-900 mb-6 text-center">
+            {question}
+          </h3>
+
+          <div className="space-y-4">
+            {statistics.options.map((option, index) => (
+              <motion.button
+                key={index}
+                onClick={() => handleVote(option.option)}
+                disabled={hasVoted}
+                className={`w-full p-4 rounded-lg border-2 text-left transition-all ${
+                  hasVoted
+                    ? selectedOption === option.option
+                      ? 'border-purple-500 bg-purple-50'
+                      : 'border-gray-200 bg-gray-50'
+                    : 'border-gray-200 hover:border-purple-300 hover:bg-purple-50'
+                } ${hasVoted ? 'cursor-default' : 'cursor-pointer'}`}
+                whileHover={!hasVoted ? { scale: 1.02 } : {}}
+                whileTap={!hasVoted ? { scale: 0.98 } : {}}
+              >
+                <div className="flex justify-between items-center">
+                  <span className="font-medium text-gray-900">{option.option}</span>
+                  {hasVoted && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-gray-600">{option.votes} votes</span>
+                      <span className="font-bold text-purple-600">{option.percentage}%</span>
+                    </div>
+                  )}
+                </div>
+                {hasVoted && (
+                  <div className="mt-2 bg-gray-200 rounded-full h-2">
+                    <motion.div
+                      className="bg-purple-500 h-2 rounded-full"
+                      initial={{ width: 0 }}
+                      animate={{ width: `${option.percentage}%` }}
+                      transition={{ duration: 0.8, delay: 0.2 }}
+                    />
+                  </div>
+                )}
+              </motion.button>
+            ))}
+          </div>
+
+          {hasVoted && (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5 }}
+              className="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg text-center"
+            >
+              <CheckCircle className="w-6 h-6 text-green-600 mx-auto mb-2" />
+              <p className="text-green-800 font-medium">Thank you for your insight!</p>
+              <p className="text-green-600 text-sm">Your feedback helps us refine our investor approach.</p>
+            </motion.div>
+          )}
+        </div>
+      </div>
+    </motion.section>
   )
 }
 
@@ -205,6 +687,8 @@ function App() {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  
+
 
   // Enhanced gallery with all 12 images
   const galleryImages = [
@@ -312,52 +796,120 @@ function App() {
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
       >
-        {/* Enhanced Particle Field Background */}
-        <ParticleField />
-        
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${heroImage})` }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/80 via-purple-900/70 to-indigo-900/80"></div>
+        {/* Enhanced Particle Field Background with Proper Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
+          <ParticleField />
         </div>
         
         <motion.div 
-          className="relative z-10 text-center text-white max-w-5xl mx-auto px-6"
+          className="relative z-10 text-center text-white max-w-6xl mx-auto px-6"
           initial={{ y: 50, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.3 }}
         >
-          {/* Logo */}
+          {/* Logo - Larger Size */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            transition={{ duration: 1, delay: 0.2 }}
             className="mb-8"
           >
             <img 
               src={hybridHomesLogo} 
               alt="Hybrid Homes Logo" 
-              className="h-20 mx-auto mb-4"
+              className="w-80 h-80 mx-auto object-contain"
             />
+          </motion.div>
+
+          {/* Main Slogan */}
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mb-8"
+          >
             <h1 className="text-4xl md:text-6xl font-light mb-4 tracking-wide">
               Future Living, Redefined
             </h1>
-            <p className="text-lg md:text-xl opacity-90 mb-2">
-              Co-Living. Evolved. High-spec studios. Curated shared spaces. Inspired living.
-            </p>
+            <div className="text-xl md:text-2xl font-light mb-6">
+              <p className="mb-2">Co-Living. Evolved.</p>
+              <p className="text-lg md:text-xl opacity-90">
+                High-spec studios. Curated shared spaces. Inspired living.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Video Showcase */}
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mb-12"
+          >
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {/* Landscape Sanctuary Video */}
+              <div className="relative rounded-lg overflow-hidden h-32 border border-white/20 shadow-lg">
+                <video 
+                  className="w-full h-full object-cover"
+                  autoPlay 
+                  loop 
+                  muted
+                  playsInline
+                >
+                  <source src={landscapeSanctuaryVideo} type="video/mp4" />
+                </video>
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
+                  <p className="text-xs text-white font-medium">Landscape Sanctuary</p>
+                </div>
+              </div>
+
+              {/* Office Space Video */}
+              <div className="relative rounded-lg overflow-hidden h-32 border border-white/20 shadow-lg">
+                <video 
+                  className="w-full h-full object-cover"
+                  autoPlay 
+                  loop 
+                  muted
+                  playsInline
+                >
+                  <source src={officeSpaceVideo} type="video/mp4" />
+                </video>
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
+                  <p className="text-xs text-white font-medium">Office Space</p>
+                </div>
+              </div>
+
+              {/* Hybrid Home Gym Video */}
+              <div className="relative rounded-lg overflow-hidden h-32 border border-white/20 shadow-lg">
+                <video 
+                  className="w-full h-full object-cover"
+                  autoPlay 
+                  loop 
+                  muted
+                  playsInline
+                >
+                  <source src={hybridGymVideo} type="video/mp4" />
+                </video>
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
+                  <p className="text-xs text-white font-medium">Hybrid Home Gym</p>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
           {/* Enhanced CTA Buttons - Side by Side and Centered */}
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
+            transition={{ duration: 0.8, delay: 1.1 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
           >
             <Button 
               size="lg" 
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 text-lg font-medium rounded-full border-2 border-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              style={{
+                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+              }}
               onClick={() => scrollToSection('investor-section')}
             >
               <TrendingUp className="mr-2 h-5 w-5" />
@@ -365,13 +917,33 @@ function App() {
             </Button>
             
             <Button 
-              size="lg" 
-              variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-purple-600 px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              size="md" 
+              className="bg-purple-600/70 hover:bg-purple-700/80 backdrop-blur-md border-2 border-white/30 text-white px-6 py-3 text-base font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              style={{
+                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+              }}
               onClick={() => scrollToSection('waitlist-section')}
             >
-              <Heart className="mr-2 h-5 w-5" />
+              <Heart className="mr-2 h-4 w-4" />
               Join the Waitlist
+            </Button>
+            
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white px-8 py-4 text-lg font-medium rounded-full border-2 border-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              style={{
+                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+              }}
+              onClick={() => {
+                // Create a mock PDF download
+                const link = document.createElement('a');
+                link.href = '#';
+                link.download = 'Hybrid-Homes-Investment-Blueprint.pdf';
+                link.click();
+              }}
+            >
+              <Download className="mr-2 h-5 w-5" />
+              Download HH Blueprint
             </Button>
           </motion.div>
 
@@ -379,7 +951,7 @@ function App() {
           <motion.div
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
+            transition={{ duration: 0.8, delay: 1.3 }}
             className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm opacity-80"
           >
             <div className="flex items-center gap-2">
@@ -394,7 +966,7 @@ function App() {
           </motion.div>
         </motion.div>
 
-        <ScrollDownIndicator />
+
       </motion.section>
 
       {/* About Section */}
@@ -664,13 +1236,16 @@ function App() {
                 viewport={{ once: true }}
                 className="text-center text-white"
               >
-                <h3 className="text-2xl font-bold mb-2">Interactive 3D Model</h3>
-                <p className="text-lg opacity-90">Explore every detail of our hybrid home design</p>
+
+
               </motion.div>
             </div>
           </motion.div>
         </div>
       </motion.section>
+
+      {/* FlowLight Section */}
+      <FlowLightSection />
 
       {/* Subscription Tiers */}
       <motion.section 
@@ -705,10 +1280,13 @@ function App() {
             <Card className="border-2 border-yellow-400 shadow-xl bg-gradient-to-br from-yellow-50 to-yellow-100">
               <CardHeader className="text-center pb-4">
                 <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white px-4 py-2 rounded-full inline-block mb-4">
-                  <CardTitle className="text-2xl font-bold">Gold Tier</CardTitle>
+                  <CardTitle className="text-3xl font-light">Gold Tier</CardTitle>
                 </div>
-                <div className="text-4xl font-bold text-gray-900 mb-2">£1,850</div>
-                <div className="text-gray-600">per month</div>
+                <div className="text-lg opacity-90 mb-4 text-gray-700">Premium Experience</div>
+                <div className="bg-white/50 rounded-lg p-3 inline-block">
+                  <div className="text-3xl font-bold text-gray-900">£1,850</div>
+                  <div className="text-sm text-gray-600">per month</div>
+                </div>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3 text-gray-700">
@@ -750,10 +1328,13 @@ function App() {
             <Card className="border-2 border-gray-400 shadow-xl bg-gradient-to-br from-gray-50 to-gray-100">
               <CardHeader className="text-center pb-4">
                 <div className="bg-gradient-to-r from-gray-400 to-gray-500 text-white px-4 py-2 rounded-full inline-block mb-4">
-                  <CardTitle className="text-2xl font-bold">Silver Tier</CardTitle>
+                  <CardTitle className="text-3xl font-light">Silver Tier</CardTitle>
                 </div>
-                <div className="text-4xl font-bold text-gray-900 mb-2">£1,600</div>
-                <div className="text-gray-600">per month</div>
+                <div className="text-lg opacity-90 mb-4 text-gray-700">Essential Experience</div>
+                <div className="bg-white/50 rounded-lg p-3 inline-block">
+                  <div className="text-3xl font-bold text-gray-900">£1,600</div>
+                  <div className="text-sm text-gray-600">per month</div>
+                </div>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-3 text-gray-700">
@@ -1133,28 +1714,7 @@ function App() {
         </div>
       </motion.section>
 
-      {/* Ultimate Vision Statement Section */}
-      <motion.section 
-        className="py-20 px-6 max-w-6xl mx-auto snap-start"
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true, margin: "-100px" }}
-      >
-        <motion.div 
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          <img 
-            src={ultimateVisionStatement} 
-            alt="Ultimate Vision Statement" 
-            className="w-full max-w-4xl mx-auto rounded-lg shadow-lg"
-          />
-        </motion.div>
-      </motion.section>
+      {/* Ultimate Visio</motion.section>
 
       {/* Investor Deck Proposal */}
       <motion.section 
@@ -1250,12 +1810,30 @@ function App() {
               <p className="text-gray-600 mb-6">
                 Join us in revolutionizing the rental market with design-led, profitable properties.
               </p>
-              <Button 
-                size="lg" 
-                className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium"
-              >
-                <a href="mailto:build@archextension.co.uk">Discuss Investment Opportunity</a>
-              </Button>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <Button 
+                  size="lg" 
+                  className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                >
+                  <a href="mailto:build@archextension.co.uk">Discuss Investment Opportunity</a>
+                </Button>
+                
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="border-2 border-gray-900 text-gray-900 hover:bg-gray-50 px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  onClick={() => {
+                    // Create a mock PDF download
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.download = 'Hybrid-Homes-Investment-Blueprint.pdf';
+                    link.click();
+                  }}
+                >
+                  <Download className="mr-2 h-5 w-5" />
+                  Download Blueprint
+                </Button>
+              </div>
             </motion.div>
           </div>
         </motion.div>
@@ -1335,6 +1913,9 @@ function App() {
           </div>
         </motion.div>
       </motion.section>
+
+      {/* Investor Insights Section */}
+      <InvestorInsightsSection />
 
       {/* Enhanced Be Part of Future Section (from Public Deck) */}
       <motion.section
@@ -1626,6 +2207,28 @@ function App() {
         </motion.div>
       </motion.section>
 
+      {/* Ultimate Vision Statement Section - Final Section */}
+      <motion.section 
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <img 
+            src={ultimateVisionStatement} 
+            alt="Ultimate Vision Statement" 
+            className="w-full max-w-4xl mx-auto rounded-lg shadow-lg"
+          />
+        </motion.div>
+      </motion.section>
+
       {/* Floor Plan Modal */}
       <AnimatePresence>
         {selectedFloorPlan && (
@@ -1662,6 +2265,9 @@ function App() {
           </motion.div>
         )}
       </AnimatePresence>
+      
+      {/* Hybrid Popup with Easter Egg */}
+      <HybridPopup />
     </div>
   )
 }
