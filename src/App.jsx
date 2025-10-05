@@ -1,0 +1,1669 @@
+import React, { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Button } from '@/components/ui/button.jsx'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
+import { Badge } from '@/components/ui/badge.jsx'
+import { ChevronLeft, ChevronRight, X, ExternalLink, Linkedin, Home, Briefcase, Users, ChevronDown, Heart, Mail, CheckCircle, TrendingUp, Building, Rocket } from 'lucide-react'
+import './App.css'
+
+// Import images - using correct file paths from assets
+import heroImage from './assets/ChatGPTImageAug6,2025,04_30_49PM.png'
+import hybridHomesLogo from './assets/HybridHomesFinalLogo(Plain).png'
+import jayHeadshot from './assets/JayHeadshot.jpg'
+import ultimateVisionStatement from './assets/UltimateVisionStatement.png'
+
+// Gallery images - Enhanced with all 12 images from Public Deck
+import render1 from './assets/ChatGPTImageAug6,2025,04_25_51PM.png'
+import render2 from './assets/ChatGPTImageAug6,2025,04_26_07PM.png'
+import render3 from './assets/ModernExtensionwithTraditionalCharm.png'
+import render4 from './assets/ChatGPTImageAug6,2025,04_25_06PM.png'
+import render5 from './assets/ChatGPTImageAug6,2025,04_26_16PM.png'
+import render6 from './assets/GoldenSunsetOverGardenOffice.png'
+import render7 from './assets/Hallwayv1.png'
+import render8 from './assets/ChatGPTImageAug4,2025,08_05_06PM.png'
+import render9 from './assets/ModernSuburbanHousewithArchedGateway.png'
+import render10 from './assets/ChatGPTImageAug5,2025,03_29_29PM.png'
+import render11 from './assets/ChatGPTImageAug15,2025,05_37_37PM.png'
+import render12 from './assets/ChatGPTImageAug1,2025,11_17_23PM.png'
+
+// Transformation images
+import kitchenBefore from './assets/KitchenCasualSeatingBar.jpg'
+import kitchenAfter from './assets/ChatGPTImageAug6,2025,04_30_49PM.png'
+import bedroomBefore from './assets/PianoRoom-Bedroom.png'
+import bedroomAfter from './assets/MinimalistNature-InspiredBedroomDesign.png'
+
+// Room configuration images - using correct file paths
+import goldTierBed1 from './assets/Bed1-LivingLounge.png'
+import goldTierBed2 from './assets/Bed1-WFHSpace.png'
+import goldTierFloorPlan from './assets/Gold Tier Ground Floor.png'
+import silverTierBed2_1 from './assets/ChatGPTImageAug6,2025,04_25_06PM.png'
+import silverTierBed2_2 from './assets/ChatGPTImageAug6,2025,04_26_16PM.png'
+import silverTierBed2FloorPlan from './assets/Bed2SilverTeirPlan.png'
+import silverTierBed3_1 from './assets/ChatGPTImageAug6,2025,04_25_51PM.png'
+import silverTierBed3_2 from './assets/GoldenSunsetOverGardenOffice.png'
+import silverTierBed3FloorPlan from './assets/Bed3SilverTierPlan.png'
+
+// Future concepts images - Enhanced with all 12 images
+import futureConcept1 from './assets/ChatGPTImageAug6,2025,04_25_51PM.png' // First image matches Public Deck
+import futureConcept2 from './assets/ChatGPTImageAug6,2025,04_26_07PM.png'
+import futureConcept3 from './assets/ModernExtensionwithTraditionalCharm.png'
+import futureConcept4 from './assets/ChatGPTImageAug6,2025,04_25_06PM.png'
+import futureConcept5 from './assets/ChatGPTImageAug6,2025,04_26_16PM.png'
+import futureConcept6 from './assets/GoldenSunsetOverGardenOffice.png'
+import futureConcept7 from './assets/Hallwayv1.png'
+import futureConcept8 from './assets/ChatGPTImageAug4,2025,08_05_06PM.png'
+import futureConcept9 from './assets/ModernSuburbanHousewithArchedGateway.png'
+import futureConcept10 from './assets/ChatGPTImageAug5,2025,03_29_29PM.png'
+import futureConcept11 from './assets/ChatGPTImageAug15,2025,05_37_37PM.png'
+import futureConcept12 from './assets/ChatGPTImageAug1,2025,11_17_23PM.png'
+
+// 3D model video
+import modelVideo from './assets/hybrid_prototype_model_loop.mp4'
+
+// Splash page videos
+import tranquilSanctuaryVideo from './assets/tranquil_sanctuary_loop.mp4'
+import sleekInteriorsVideo from './assets/sleek_interiors_loop.mp4'
+import nightFacadeVideo from './assets/night_facade_loop.mp4'
+
+// Enhanced Particle Field Component with More Twinkles (from Public Deck)
+const ParticleField = () => {
+  const [particles, setParticles] = useState([])
+  const [stars, setStars] = useState([])
+
+  useEffect(() => {
+    // Generate floating particles
+    const generateParticles = () => {
+      const newParticles = []
+      for (let i = 0; i < 50; i++) { // Increased from 30 to 50
+        newParticles.push({
+          id: i,
+          x: Math.random() * 100,
+          y: Math.random() * 100,
+          size: Math.random() * 4 + 1, // Slightly larger particles
+          opacity: Math.random() * 0.7 + 0.3, // Higher opacity
+          duration: Math.random() * 25 + 15 // Longer duration
+        })
+      }
+      setParticles(newParticles)
+    }
+
+    // Generate more twinkling stars
+    const generateStars = () => {
+      const newStars = []
+      for (let i = 0; i < 120; i++) { // Increased from 80 to 120
+        newStars.push({
+          id: i,
+          x: Math.random() * 100,
+          y: Math.random() * 100,
+          size: Math.random() * 3 + 0.5, // Slightly larger stars
+          twinkleDuration: Math.random() * 4 + 1,
+          delay: Math.random() * 6
+        })
+      }
+      setStars(newStars)
+    }
+
+    generateParticles()
+    generateStars()
+  }, [])
+
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {/* Enhanced Floating Particles */}
+      {particles.map((particle) => (
+        <motion.div
+          key={`particle-${particle.id}`}
+          className="absolute bg-blue-400 rounded-full shadow-lg"
+          style={{
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: `${particle.size}px`,
+            height: `${particle.size}px`,
+            opacity: particle.opacity,
+            boxShadow: `0 0 ${particle.size * 2}px rgba(59, 130, 246, 0.5)`
+          }}
+          animate={{
+            y: [0, -30, 0],
+            x: [0, Math.sin(particle.id) * 10, 0],
+            opacity: [particle.opacity, particle.opacity * 0.3, particle.opacity],
+            scale: [1, 1.2, 1]
+          }}
+          transition={{
+            duration: particle.duration,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+        />
+      ))}
+      
+      {/* Enhanced Twinkling Stars */}
+      {stars.map((star) => (
+        <motion.div
+          key={`star-${star.id}`}
+          className="absolute bg-white rounded-full"
+          style={{
+            left: `${star.x}%`,
+            top: `${star.y}%`,
+            width: `${star.size}px`,
+            height: `${star.size}px`,
+            boxShadow: `0 0 ${star.size * 3}px rgba(255, 255, 255, 0.8)`
+          }}
+          animate={{
+            opacity: [0.2, 1, 0.2],
+            scale: [0.8, 1.4, 0.8],
+            rotate: [0, 180, 360]
+          }}
+          transition={{
+            duration: star.twinkleDuration,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: star.delay
+          }}
+        />
+      ))}
+      
+      {/* Additional cosmic dust effect */}
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-indigo-900/20"
+        animate={{
+          opacity: [0.3, 0.6, 0.3]
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }}
+      />
+    </div>
+  )
+}
+
+// Scroll Down Indicator Component
+const ScrollDownIndicator = () => {
+  return (
+    <motion.div
+      className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white cursor-pointer"
+      animate={{ y: [0, 10, 0] }}
+      transition={{ duration: 2, repeat: Infinity }}
+      onClick={() => {
+        document.getElementById('about-section')?.scrollIntoView({ behavior: 'smooth' })
+      }}
+    >
+      <div className="flex flex-col items-center">
+        <span className="text-sm mb-2 opacity-80">Scroll to explore</span>
+        <ChevronDown className="w-6 h-6" />
+      </div>
+    </motion.div>
+  )
+}
+
+function App() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [currentComparison, setCurrentComparison] = useState(0)
+  const [currentFutureConcept, setCurrentFutureConcept] = useState(0)
+  const [selectedFloorPlan, setSelectedFloorPlan] = useState(null)
+  const [email, setEmail] = useState('')
+  const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  // Enhanced gallery with all 12 images
+  const galleryImages = [
+    { src: render1, title: "Modern Kitchen & Workspace", description: "Integrated work-from-home space with premium finishes" },
+    { src: render2, title: "Living Area Design", description: "Sophisticated living spaces with natural materials" },
+    { src: render3, title: "Exterior Architecture", description: "Modern extension with traditional charm" },
+    { src: render4, title: "Bedroom Sanctuary", description: "Peaceful retreat with integrated storage" },
+    { src: render5, title: "Workspace Integration", description: "Seamless blend of work and living areas" },
+    { src: render6, title: "Garden Office", description: "Dedicated outdoor workspace with natural light" },
+    { src: render7, title: "Entrance Hallway", description: "Welcoming entrance with thoughtful design" },
+    { src: render8, title: "Interior Details", description: "Carefully curated interior elements" },
+    { src: render9, title: "Suburban Integration", description: "Modern design in traditional neighborhood" },
+    { src: render10, title: "Architectural Vision", description: "Contemporary living redefined" },
+    { src: render11, title: "Smart Home Technology", description: "Integrated technology for modern living" },
+    { src: render12, title: "Future Living Concepts", description: "Innovative approaches to residential design" }
+  ]
+
+  const comparisons = [
+    {
+      before: kitchenBefore,
+      after: kitchenAfter,
+      title: "Kitchen Transformation",
+      description: "From basic shell to sophisticated workspace"
+    },
+    {
+      before: bedroomBefore,
+      after: bedroomAfter,
+      title: "Bedroom Transformation",
+      description: "Creating a serene, nature-inspired retreat"
+    }
+  ]
+
+  // Enhanced Future Concepts with all 12 images (first image matches Public Deck)
+  const futureConceptsImages = [
+    { src: futureConcept1, title: "Modern Kitchen & Workspace", description: "Integrated work-from-home space with premium finishes" },
+    { src: futureConcept2, title: "Living Area Design", description: "Sophisticated living spaces with natural materials" },
+    { src: futureConcept3, title: "Exterior Architecture", description: "Modern extension with traditional charm" },
+    { src: futureConcept4, title: "Bedroom Sanctuary", description: "Peaceful retreat with integrated storage" },
+    { src: futureConcept5, title: "Workspace Integration", description: "Seamless blend of work and living areas" },
+    { src: futureConcept6, title: "Garden Office", description: "Dedicated outdoor workspace with natural light" },
+    { src: futureConcept7, title: "Entrance Hallway", description: "Welcoming entrance with thoughtful design" },
+    { src: futureConcept8, title: "Interior Details", description: "Carefully curated interior elements" },
+    { src: futureConcept9, title: "Suburban Integration", description: "Modern design in traditional neighborhood" },
+    { src: futureConcept10, title: "Architectural Vision", description: "Contemporary living redefined" },
+    { src: futureConcept11, title: "Smart Home Technology", description: "Integrated technology for modern living" },
+    { src: futureConcept12, title: "Rooftop Innovation", description: "Elevated living with panoramic views" }
+  ]
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % galleryImages.length)
+  }
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+  }
+
+  const nextComparison = () => {
+    setCurrentComparison((prev) => (prev + 1) % comparisons.length)
+  }
+
+  const prevComparison = () => {
+    setCurrentComparison((prev) => (prev - 1 + comparisons.length) % comparisons.length)
+  }
+
+  const nextFutureConcept = () => {
+    setCurrentFutureConcept((prev) => (prev + 1) % futureConceptsImages.length)
+  }
+
+  const prevFutureConcept = () => {
+    setCurrentFutureConcept((prev) => (prev - 1 + futureConceptsImages.length) % futureConceptsImages.length)
+  }
+
+  // Auto-advance slideshow
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 5000)
+    return () => clearInterval(timer)
+  }, [])
+
+  // Scroll to section function
+  const scrollToSection = (sectionId) => {
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  // Email submission handler
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!email) return
+
+    setIsSubmitting(true)
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubmitted(true)
+      setIsSubmitting(false)
+      setEmail('')
+    }, 1000)
+  }
+
+  return (
+    <div className="min-h-screen bg-white text-gray-900 snap-y snap-mandatory overflow-y-scroll">
+      {/* Enhanced Hero/Splash Section with Both CTAs */}
+      <motion.section 
+        className="relative h-screen flex items-center justify-center overflow-hidden snap-start"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      >
+        {/* Enhanced Particle Field Background */}
+        <ParticleField />
+        
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/80 via-purple-900/70 to-indigo-900/80"></div>
+        </div>
+        
+        <motion.div 
+          className="relative z-10 text-center text-white max-w-5xl mx-auto px-6"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+        >
+          {/* Logo */}
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mb-8"
+          >
+            <img 
+              src={hybridHomesLogo} 
+              alt="Hybrid Homes Logo" 
+              className="h-20 mx-auto mb-4"
+            />
+            <h1 className="text-4xl md:text-6xl font-light mb-4 tracking-wide">
+              Future Living, Redefined
+            </h1>
+            <p className="text-lg md:text-xl opacity-90 mb-2">
+              Co-Living. Evolved. High-spec studios. Curated shared spaces. Inspired living.
+            </p>
+          </motion.div>
+
+          {/* Enhanced CTA Buttons - Side by Side and Centered */}
+          <motion.div
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
+          >
+            <Button 
+              size="lg" 
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              onClick={() => scrollToSection('investor-section')}
+            >
+              <TrendingUp className="mr-2 h-5 w-5" />
+              Invest in Hybrid Homes
+            </Button>
+            
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-2 border-white text-white hover:bg-white hover:text-purple-600 px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              onClick={() => scrollToSection('waitlist-section')}
+            >
+              <Heart className="mr-2 h-5 w-5" />
+              Join the Waitlist
+            </Button>
+          </motion.div>
+
+          {/* Featured badges */}
+          <motion.div
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.9 }}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm opacity-80"
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-yellow-400">⭐</span>
+              <span>Featured on Reddit</span>
+            </div>
+            <div className="hidden sm:block">•</div>
+            <div className="flex items-center gap-2">
+              <Users className="h-4 w-4" />
+              <span>London-based concept</span>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        <ScrollDownIndicator />
+      </motion.section>
+
+      {/* About Section */}
+      <motion.section 
+        id="about-section"
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Designed for Modern Living
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Our hybrid homes concept transforms traditional rental spaces into sophisticated environments 
+            that seamlessly blend living and working. Each space is thoughtfully designed with natural materials, 
+            integrated storage, and dedicated work areas for today's remote professionals.
+          </p>
+        </motion.div>
+
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          <Card className="border border-gray-200 shadow-lg bg-white">
+            <CardContent className="p-8 text-center">
+              <Home className="w-12 h-12 text-gray-700 mx-auto mb-4" />
+              <h3 className="text-xl font-medium text-gray-900 mb-3">Natural Materials</h3>
+              <p className="text-gray-600">Warm wood tones, natural stone, and organic textures create calming, sophisticated environments.</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="border border-gray-200 shadow-lg bg-white">
+            <CardContent className="p-8 text-center">
+              <Briefcase className="w-12 h-12 text-gray-700 mx-auto mb-4" />
+              <h3 className="text-xl font-medium text-gray-900 mb-3">Work-Life Integration</h3>
+              <p className="text-gray-600">Dedicated workspaces seamlessly integrated into living areas for optimal productivity and comfort.</p>
+            </CardContent>
+          </Card>
+          
+          <Card className="border border-gray-200 shadow-lg bg-white">
+            <CardContent className="p-8 text-center">
+              <Users className="w-12 h-12 text-gray-700 mx-auto mb-4" />
+              <h3 className="text-xl font-medium text-gray-900 mb-3">Functional Storage</h3>
+              <p className="text-gray-600">Intelligent storage solutions maintain clean, uncluttered spaces while maximizing functionality.</p>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </motion.section>
+
+      {/* Design Gallery */}
+      <motion.section 
+        className="py-20 px-6 bg-gray-50 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Design Gallery
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Explore our thoughtfully designed spaces that blend functionality with aesthetic appeal.
+          </p>
+        </motion.div>
+
+        <div className="relative max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentSlide}
+              initial={{ opacity: 0, x: 300 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -300 }}
+              transition={{ duration: 0.5 }}
+              className="relative"
+            >
+              <img 
+                src={galleryImages[currentSlide].src} 
+                alt={galleryImages[currentSlide].title}
+                className="w-full h-[600px] object-cover rounded-lg shadow-lg border border-gray-200"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white p-6 rounded-b-lg">
+                <h3 className="text-xl font-semibold mb-2">{galleryImages[currentSlide].title}</h3>
+                <p className="text-gray-300">{galleryImages[currentSlide].description}</p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        
+          <button 
+            onClick={prevSlide}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          
+          <button 
+            onClick={nextSlide}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          <div className="flex justify-center mt-6 space-x-2">
+            {galleryImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  index === currentSlide ? 'bg-gray-900' : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Before/After Comparison */}
+      <motion.section 
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Transformation Journey
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            See how we transform basic spaces into sophisticated hybrid homes that inspire productivity and comfort.
+          </p>
+        </motion.div>
+
+        <div className="relative max-w-5xl mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentComparison}
+              initial={{ opacity: 0, x: 300 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -300 }}
+              transition={{ duration: 0.5 }}
+              className="grid md:grid-cols-2 gap-8"
+            >
+              <div className="relative">
+                <img 
+                  src={comparisons[currentComparison].before} 
+                  alt="Before transformation"
+                  className="w-full h-[400px] object-cover rounded-lg shadow-lg border border-gray-200"
+                />
+                <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  Before
+                </div>
+              </div>
+              <div className="relative">
+                <img 
+                  src={comparisons[currentComparison].after} 
+                  alt="After transformation"
+                  className="w-full h-[400px] object-cover rounded-lg shadow-lg border border-gray-200"
+                />
+                <div className="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                  After
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="text-center mt-8">
+            <h3 className="text-2xl font-semibold mb-2">{comparisons[currentComparison].title}</h3>
+            <p className="text-gray-600">{comparisons[currentComparison].description}</p>
+          </div>
+
+          <button 
+            onClick={prevComparison}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          
+          <button 
+            onClick={nextComparison}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          <div className="flex justify-center mt-6 space-x-2">
+            {comparisons.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentComparison(index)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  index === currentComparison ? 'bg-gray-900' : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Experience the Vision Section (renamed from Visualizing Space) */}
+      <motion.section 
+        className="py-20 px-6 bg-gray-50 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Experience the Vision
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Immerse yourself in our 3D visualization of the hybrid living concept.
+          </p>
+        </motion.div>
+
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="relative rounded-lg overflow-hidden shadow-2xl"
+          >
+            <video 
+              src={modelVideo}
+              autoPlay 
+              loop 
+              muted 
+              className="w-full h-[500px] object-cover"
+            />
+            <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={{ once: true }}
+                className="text-center text-white"
+              >
+                <h3 className="text-2xl font-bold mb-2">Interactive 3D Model</h3>
+                <p className="text-lg opacity-90">Explore every detail of our hybrid home design</p>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Subscription Tiers */}
+      <motion.section 
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Subscription Tiers
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Choose the perfect hybrid living experience for your lifestyle and budget.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <Card className="border-2 border-yellow-400 shadow-xl bg-gradient-to-br from-yellow-50 to-yellow-100">
+              <CardHeader className="text-center pb-4">
+                <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white px-4 py-2 rounded-full inline-block mb-4">
+                  <CardTitle className="text-2xl font-bold">Gold Tier</CardTitle>
+                </div>
+                <div className="text-4xl font-bold text-gray-900 mb-2">£1,850</div>
+                <div className="text-gray-600">per month</div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-gray-700">
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Master bedroom with en-suite
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Private living area
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Dedicated home office
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Premium kitchen access
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Private balcony/terrace
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Smart home integration
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <Card className="border-2 border-gray-400 shadow-xl bg-gradient-to-br from-gray-50 to-gray-100">
+              <CardHeader className="text-center pb-4">
+                <div className="bg-gradient-to-r from-gray-400 to-gray-500 text-white px-4 py-2 rounded-full inline-block mb-4">
+                  <CardTitle className="text-2xl font-bold">Silver Tier</CardTitle>
+                </div>
+                <div className="text-4xl font-bold text-gray-900 mb-2">£1,600</div>
+                <div className="text-gray-600">per month</div>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-gray-700">
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Double bedroom
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Shared living space
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Shared workspace
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Modern kitchen access
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    Built-in storage
+                  </li>
+                  <li className="flex items-center">
+                    <CheckCircle className="w-5 h-5 text-green-500 mr-3" />
+                    High-speed internet
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Detailed Room Configuration */}
+      <motion.section 
+        className="py-20 px-6 bg-gray-50 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Detailed Room Configuration
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Explore our thoughtfully designed spaces with interactive floor plans.
+          </p>
+        </motion.div>
+
+        <div className="max-w-6xl mx-auto space-y-16">
+          {/* Gold Tier Configuration */}
+          <div>
+            <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white p-6 rounded-t-lg">
+              <h3 className="text-2xl font-bold">Gold Tier - Premium Suite</h3>
+            </div>
+            <div className="bg-white p-6 rounded-b-lg shadow-lg">
+              <div className="grid md:grid-cols-3 gap-6 items-start">
+                <div className="space-y-4">
+                  <img 
+                    src={goldTierBed1} 
+                    alt="Gold Tier Living Space" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  <img 
+                    src={goldTierBed2} 
+                    alt="Gold Tier Work Space" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+                <div 
+                  className="cursor-pointer hover:shadow-lg transition-shadow"
+                  onClick={() => setSelectedFloorPlan({ src: goldTierFloorPlan, title: "Gold Tier Floor Plan" })}
+                >
+                  <img 
+                    src={goldTierFloorPlan} 
+                    alt="Gold Tier Floor Plan" 
+                    className="w-full h-64 object-contain bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 hover:border-yellow-400 transition-colors"
+                  />
+                  <p className="text-center text-sm text-gray-500 mt-2">Click to enlarge floor plan</p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold mb-4">Room Features:</h4>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Master bedroom with en-suite</li>
+                    <li>• Private living area</li>
+                    <li>• Dedicated home office</li>
+                    <li>• Premium kitchen access</li>
+                    <li>• Private balcony/terrace</li>
+                    <li>• Walk-in wardrobe</li>
+                    <li>• Smart home integration</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Silver Tier Bed 2 Configuration */}
+          <div>
+            <div className="bg-gradient-to-r from-gray-400 to-gray-500 text-white p-6 rounded-t-lg">
+              <h3 className="text-2xl font-bold">Silver Tier - Bed 2</h3>
+            </div>
+            <div className="bg-white p-6 rounded-b-lg shadow-lg">
+              <div className="grid md:grid-cols-3 gap-6 items-start">
+                <div className="space-y-4">
+                  <img 
+                    src={silverTierBed2_1} 
+                    alt="Silver Tier Bed 2 Bedroom" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  <img 
+                    src={silverTierBed2_2} 
+                    alt="Silver Tier Bed 2 Living" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+                <div 
+                  className="cursor-pointer hover:shadow-lg transition-shadow"
+                  onClick={() => setSelectedFloorPlan({ src: silverTierBed2FloorPlan, title: "Silver Tier Bed 2 Floor Plan" })}
+                >
+                  <img 
+                    src={silverTierBed2FloorPlan} 
+                    alt="Silver Tier Bed 2 Floor Plan" 
+                    className="w-full h-64 object-contain bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 hover:border-gray-400 transition-colors"
+                  />
+                  <p className="text-center text-sm text-gray-500 mt-2">Click to enlarge floor plan</p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold mb-4">Room Features:</h4>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Double bedroom</li>
+                    <li>• Shared living space</li>
+                    <li>• Shared workspace</li>
+                    <li>• Modern kitchen access</li>
+                    <li>• Built-in storage</li>
+                    <li>• High-speed internet</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Silver Tier Bed 3 Configuration */}
+          <div>
+            <div className="bg-gradient-to-r from-gray-400 to-gray-500 text-white p-6 rounded-t-lg">
+              <h3 className="text-2xl font-bold">Silver Tier - Bed 3</h3>
+            </div>
+            <div className="bg-white p-6 rounded-b-lg shadow-lg">
+              <div className="grid md:grid-cols-3 gap-6 items-start">
+                <div className="space-y-4">
+                  <img 
+                    src={silverTierBed3_1} 
+                    alt="Silver Tier Bed 3 Bedroom" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                  <img 
+                    src={silverTierBed3_2} 
+                    alt="Silver Tier Bed 3 External Office" 
+                    className="w-full h-64 object-cover rounded-lg"
+                  />
+                </div>
+                <div 
+                  className="cursor-pointer hover:shadow-lg transition-shadow"
+                  onClick={() => setSelectedFloorPlan({ src: silverTierBed3FloorPlan, title: "Silver Tier Bed 3 Floor Plan" })}
+                >
+                  <img 
+                    src={silverTierBed3FloorPlan} 
+                    alt="Silver Tier Bed 3 Floor Plan" 
+                    className="w-full h-64 object-contain bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 hover:border-gray-400 transition-colors"
+                  />
+                  <p className="text-center text-sm text-gray-500 mt-2">Click to enlarge floor plan</p>
+                </div>
+                <div>
+                  <h4 className="text-xl font-semibold mb-4">Room Features:</h4>
+                  <ul className="space-y-2 text-gray-600">
+                    <li>• Double bedroom</li>
+                    <li>• External garden office</li>
+                    <li>• Shared living space</li>
+                    <li>• Modern kitchen access</li>
+                    <li>• Private outdoor access</li>
+                    <li>• Built-in storage</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Investor Information */}
+      <motion.section 
+        id="investor-section"
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Investor Information
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Strong returns through innovative rental models and premium positioning.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <Card>
+            <CardHeader>
+              <CardTitle>Property Investment Model</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between">
+                  <span>Property Value:</span>
+                  <span className="font-semibold">£400,000</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Monthly Mortgage:</span>
+                  <span className="font-semibold">£1,800</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Management & Maintenance:</span>
+                  <span className="font-semibold">£475</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Total Monthly Costs:</span>
+                  <span className="font-semibold">£2,275</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Revenue Breakdown</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="flex justify-between">
+                  <span>Gold Tier (1 room):</span>
+                  <span className="font-semibold">£1,850</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Silver Tier (2 rooms):</span>
+                  <span className="font-semibold">£3,200</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Total Monthly Income:</span>
+                  <span className="font-semibold">£5,050</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Adjusted for Voids (5%):</span>
+                  <span className="font-semibold">£4,797</span>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="mb-8">
+          <CardHeader>
+            <CardTitle>Annual Returns</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-green-600 mb-2">£23,064</div>
+                <div className="text-gray-600">Annual Surplus</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-blue-600 mb-2">6.2%</div>
+                <div className="text-gray-600">Net Yield</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-purple-600 mb-2">£1,922</div>
+                <div className="text-gray-600">Monthly Surplus</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="text-center">
+          <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800">
+            <a href="mailto:build@archextension.co.uk" className="flex items-center">
+              Discuss Investment Opportunity
+              <ExternalLink className="ml-2" size={16} />
+            </a>
+          </Button>
+        </div>
+      </motion.section>
+
+      {/* Enhanced Future Concepts with all 12 images */}
+      <motion.section 
+        className="py-20 px-6 bg-gray-50 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Future Concepts
+          </h2>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Explore our vision for the future of hybrid living spaces with our enhanced gallery.
+          </p>
+        </motion.div>
+
+        <div className="relative max-w-4xl mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentFutureConcept}
+              initial={{ opacity: 0, x: 300 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -300 }}
+              transition={{ duration: 0.5 }}
+              className="relative"
+            >
+              <img 
+                src={futureConceptsImages[currentFutureConcept].src} 
+                alt={futureConceptsImages[currentFutureConcept].title}
+                className="w-full h-[500px] object-cover rounded-lg shadow-lg border border-gray-200"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white p-6 rounded-b-lg">
+                <h3 className="text-xl font-semibold mb-2">{futureConceptsImages[currentFutureConcept].title}</h3>
+                <p className="text-gray-300">{futureConceptsImages[currentFutureConcept].description}</p>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        
+          <button 
+            onClick={prevFutureConcept}
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+          
+          <button 
+            onClick={nextFutureConcept}
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-3 rounded-full transition-colors"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+
+          <div className="flex justify-center mt-6 space-x-2">
+            {futureConceptsImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentFutureConcept(index)}
+                className={`w-3 h-3 rounded-full transition-all ${
+                  index === currentFutureConcept ? 'bg-gray-900' : 'bg-gray-300'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Ultimate Vision Statement Section */}
+      <motion.section 
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <img 
+            src={ultimateVisionStatement} 
+            alt="Ultimate Vision Statement" 
+            className="w-full max-w-4xl mx-auto rounded-lg shadow-lg"
+          />
+        </motion.div>
+      </motion.section>
+
+      {/* Investor Deck Proposal */}
+      <motion.section 
+        className="py-20 px-6 bg-white snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="max-w-4xl mx-auto text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl font-bold mb-4 text-gray-900">Hybrid Homes – Investor Summary</h2>
+          <p className="text-lg text-gray-600 mb-10">
+            A bold, scalable model that blends high-quality co-living with strong financial fundamentals.
+            This is how we turn £5 million into a design-led, cashflow-positive portfolio.
+          </p>
+
+          <div className="bg-gray-50 shadow-lg rounded-xl p-8 text-left space-y-8">
+            {/* The Model */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-semibold mb-2 text-gray-900">The Model</h3>
+              <ul className="list-disc list-inside text-gray-700 space-y-1">
+                <li>Acquire 10 London homes and convert each into a premium co-living space</li>
+                <li>Each home = 1 Gold Suite (£1,850) + 2 Silver Suites (£1,600)</li>
+                <li>Private bedroom, private office, all bills included, hotel-spec finish</li>
+                <li>Designed to outperform traditional HMOs in yield and tenant quality</li>
+              </ul>
+            </motion.div>
+
+            {/* The Numbers */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-semibold mb-2 text-gray-900">The Numbers</h3>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-gray-700">
+                  <tbody>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Average property cost:</td>
+                      <td className="py-2">£400k (London zones 3-4)</td>
+                    </tr>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Monthly income per property:</td>
+                      <td className="py-2">£5,050 (£1,850 + £1,600 + £1,600)</td>
+                    </tr>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Monthly costs per property:</td>
+                      <td className="py-2">£2,128 (mortgage + management + voids)</td>
+                    </tr>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Monthly profit per property:</td>
+                      <td className="py-2">£1,922</td>
+                    </tr>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Portfolio total profit:</td>
+                      <td className="py-2">~£19,220/month (£230,640/year)</td>
+                    </tr>
+                    <tr className="border-b border-gray-200">
+                      <td className="py-2 font-medium">Capex per property:</td>
+                      <td className="py-2">£30k–£35k (high spec DIY)</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2 font-medium">Mortgage strategy:</td>
+                      <td className="py-2">Interest-only (maximise cash flow)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </motion.div>
+
+            {/* Call to Action */}
+            <motion.div
+              className="text-center pt-6 border-t border-gray-200"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="text-xl font-semibold mb-4 text-gray-900">Ready to Scale Hybrid Homes?</h4>
+              <p className="text-gray-600 mb-6">
+                Join us in revolutionizing the rental market with design-led, profitable properties.
+              </p>
+              <Button 
+                size="lg" 
+                className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium"
+              >
+                <a href="mailto:build@archextension.co.uk">Discuss Investment Opportunity</a>
+              </Button>
+            </motion.div>
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Reddit Feedback Section */}
+      <motion.section 
+        className="py-16 px-6 bg-gray-50 border-t border-gray-200 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="max-w-4xl mx-auto text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl font-bold mb-4 text-gray-900">Real Feedback. Honest Conversation.</h2>
+          <p className="text-lg text-gray-600 mb-6">
+            We brought the Hybrid Homes concept to the public Reddit forum. Here's what real people had to say — unfiltered.
+          </p>
+
+          {/* Reddit Verified Badge */}
+          <motion.div 
+            className="mb-8 flex justify-center items-center gap-2 text-sm text-gray-500"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true }}
+          >
+            <div className="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center">
+              <span className="text-white text-xs font-bold">R</span>
+            </div>
+            <span>Verified Reddit Feedback</span>
+          </motion.div>
+
+          {/* Quote Slider */}
+          <motion.div
+            className="bg-gray-100 rounded-xl p-6 shadow mb-10 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <blockquote className="text-lg italic text-gray-800">
+              "I'm sure there's a market for this kind of thing. There are plenty of people renting that have 3/2 wfh and office weeks."
+            </blockquote>
+            <p className="text-sm mt-4 text-gray-500">— WinkyNurdo</p>
+          </motion.div>
+
+          <motion.div
+            className="bg-gray-100 rounded-xl p-6 shadow mb-10 max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            viewport={{ once: true }}
+          >
+            <blockquote className="text-lg italic text-gray-800">
+              "This actually makes a lot of sense for London's rental market. The dedicated workspace is exactly what remote workers need."
+            </blockquote>
+            <p className="text-sm mt-4 text-gray-500">— Community Member</p>
+          </motion.div>
+
+          <div className="text-center">
+            <Button 
+              variant="outline" 
+              size="lg"
+              className="border-orange-500 text-orange-600 hover:bg-orange-50"
+            >
+              <a href="https://www.reddit.com/r/london/comments/1mkxcb3/room_separate_private_office_does_this_coliving/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button" target="_blank" rel="noopener noreferrer">
+                View Reddit Discussion
+              </a>
+            </Button>
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Enhanced Be Part of Future Section (from Public Deck) */}
+      <motion.section
+        id="waitlist-section"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true }}
+        className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-purple-900 to-indigo-900 text-white"
+      >
+        {/* Enhanced Background pattern with more twinkles */}
+        <div className="absolute inset-0">
+          <ParticleField />
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/50 via-purple-900/50 to-indigo-900/50" />
+        </div>
+
+        <div className="relative z-10 py-20 px-6">
+          <div className="max-w-6xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="text-center mb-16"
+            >
+              <motion.div
+                initial={{ scale: 0.9 }}
+                whileInView={{ scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+              >
+                <Rocket className="w-16 h-16 mx-auto mb-6 text-blue-400" />
+                <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                  Be Part of the Future
+                </h2>
+                <p className="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto leading-relaxed">
+                  Join the revolution in rental living. Hybrid Homes isn't just accommodation—it's a lifestyle platform that commands premium pricing through genuine innovation.
+                </p>
+              </motion.div>
+            </motion.div>
+
+            {/* Feature Cards */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
+              viewport={{ once: true }}
+              className="grid md:grid-cols-3 gap-8 mb-16"
+            >
+              {[
+                {
+                  icon: TrendingUp,
+                  title: "High-Yield Investment",
+                  description: "8-12% annual returns through premium rental yields in an underserved market segment"
+                },
+                {
+                  icon: Building,
+                  title: "Scalable Model",
+                  description: "Proven concept ready for portfolio expansion across multiple properties and locations"
+                },
+                {
+                  icon: Users,
+                  title: "Market Validated",
+                  description: "Strong community interest and demand validation from target demographic"
+                }
+              ].map((feature, index) => {
+                const Icon = feature.icon
+                return (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 + index * 0.1 }}
+                    viewport={{ once: true }}
+                    whileHover={{ scale: 1.05 }}
+                    className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300"
+                  >
+                    <Icon className="w-12 h-12 text-blue-400 mb-4" />
+                    <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
+                    <p className="opacity-90 leading-relaxed">{feature.description}</p>
+                  </motion.div>
+                )
+              })}
+            </motion.div>
+
+            {/* Email Capture Form */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              viewport={{ once: true }}
+              className="max-w-2xl mx-auto mb-16"
+            >
+              <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                <h3 className="text-2xl font-bold mb-4 text-center">Get Exclusive Access</h3>
+                <p className="text-center opacity-90 mb-6">
+                  Be the first to know about investment opportunities and new property launches.
+                </p>
+                
+                {!isSubmitted ? (
+                  <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-4">
+                    <div className="flex-1">
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="Enter your email address"
+                        className="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-transparent"
+                        required
+                      />
+                    </div>
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 disabled:opacity-50"
+                    >
+                      {isSubmitting ? (
+                        <div className="flex items-center">
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                          Joining...
+                        </div>
+                      ) : (
+                        <div className="flex items-center">
+                          <Mail className="w-4 h-4 mr-2" />
+                          Join Now
+                        </div>
+                      )}
+                    </Button>
+                  </form>
+                ) : (
+                  <motion.div
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    className="text-center"
+                  >
+                    <CheckCircle className="w-12 h-12 text-green-400 mx-auto mb-4" />
+                    <h4 className="text-xl font-semibold mb-2">Welcome to the Future!</h4>
+                    <p className="opacity-90">You'll be the first to know about our latest developments.</p>
+                  </motion.div>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Bottom Statistics */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              viewport={{ once: true }}
+              className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center"
+            >
+              {[
+                { value: "8-12%", label: "Annual Returns" },
+                { value: "Q1 2026", label: "Launch" },
+                { value: "£1,850", label: "Monthly Revenue" },
+                { value: "100%", label: "Market Validated" }
+              ].map((stat, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.6, delay: 0.9 + index * 0.1 }}
+                  viewport={{ once: true }}
+                  className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20"
+                >
+                  <div className="text-2xl md:text-3xl font-bold text-blue-400 mb-2">{stat.value}</div>
+                  <div className="text-sm opacity-90">{stat.label}</div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* About Me Section */}
+      <motion.section 
+        className="py-20 bg-gray-100 snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-5xl font-light mb-6">About Me</h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="text-center md:text-left"
+            >
+              <img
+                src={jayHeadshot}
+                alt="Jay - Founder of Hybrid Homes"
+                className="w-64 h-64 rounded-full mx-auto md:mx-0 mb-6 object-cover shadow-lg"
+              />
+              <div className="text-center md:text-left">
+                <Button variant="outline" className="border-blue-600 text-blue-600 hover:bg-blue-50">
+                  <a 
+                    href="https://www.linkedin.com/in/ajai-chohan-0a104593/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center"
+                  >
+                    <Linkedin className="mr-2" size={16} />
+                    Connect on LinkedIn
+                  </a>
+                </Button>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="space-y-6"
+            >
+              <div>
+                <h3 className="text-2xl font-semibold mb-4">Jay Chohan</h3>
+                <p className="text-lg text-gray-600 mb-6">
+                  London-based architectural designer and technologist with a passion for creating spaces that adapt to real life.
+                </p>
+              </div>
+
+              <div className="space-y-4 text-gray-700">
+                <p>
+                  This project was born from a personal turning point — navigating a change in personal circumstance, while living in a house that suddenly didn't fit my life anymore. It forced me to ask a bigger question: What should a home be when life changes?
+                </p>
+                
+                <p>
+                  Traditional rentals assume static lives, but reality is fluid. We change jobs, relationships evolve, work patterns shift. Yet our homes remain rigid, forcing us to adapt to them rather than the other way around.
+                </p>
+                
+                <p>
+                  Hybrid Homes isn't just a business concept — it's a philosophy born from lived experience. Having worked across architecture, construction, and property investment, I've seen firsthand how the built environment can either support or constrain how we live.
+                </p>
+                
+                <p>
+                  My vision is simple: homes that bend with life's changes, not against them. Spaces that understand that today's remote worker might be tomorrow's entrepreneur, that relationships evolve, that careers pivot.
+                </p>
+                
+                <p>
+                  This isn't just about furniture and floor plans. It's about creating a new model for how we think about home itself.
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* Contact Section */}
+      <motion.section 
+        className="py-20 px-6 bg-white text-center snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="max-w-4xl mx-auto"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-4xl md:text-5xl font-light text-gray-900 mb-6">
+            Ready to Experience Hybrid Living?
+          </h2>
+          <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+            Contact us to learn more about our available spaces and investment opportunities.
+          </p>
+          <Button 
+            size="lg" 
+            className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium"
+          >
+            <a href="mailto:build@archextension.co.uk">Get In Touch</a>
+          </Button>
+        </motion.div>
+      </motion.section>
+
+      {/* Floor Plan Modal */}
+      <AnimatePresence>
+        {selectedFloorPlan && (
+          <motion.div
+            className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 p-4"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedFloorPlan(null)}
+          >
+            <motion.div
+              className="relative max-w-4xl max-h-[90vh] bg-white rounded-lg overflow-hidden shadow-2xl"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="absolute top-4 right-4 z-10 bg-white rounded-full p-2 shadow-lg hover:bg-gray-100 transition-colors"
+                onClick={() => setSelectedFloorPlan(null)}
+              >
+                <X className="w-6 h-6" />
+              </button>
+              <img
+                src={selectedFloorPlan.src}
+                alt={selectedFloorPlan.title}
+                className="w-full h-full object-contain"
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-6">
+                <h3 className="text-white text-xl font-semibold">{selectedFloorPlan.title}</h3>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export default App
