@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button.jsx'
+import AnimatedCTAButton from './components/AnimatedCTAButton.jsx'
+import ScalingRoadmap from './components/ScalingRoadmap.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { ChevronLeft, ChevronRight, X, ExternalLink, Linkedin, Home, Briefcase, Users, ChevronDown, Heart, Mail, CheckCircle, TrendingUp, Building, Rocket, Smartphone, Wifi, Clock, AlertCircle, Minus, BarChart3, RefreshCw, Download } from 'lucide-react'
@@ -116,7 +118,12 @@ const HybridPopup = () => {
           </div>
 
           {/* CTA Button with Frosted Glass Effect */}
-          <button className={`w-full py-2.5 px-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 backdrop-blur-md border border-white/30 ${
+          <button 
+            onClick={() => {
+              scrollToSection('waitlist-section');
+              setShowPopup(false);
+            }}
+            className={`w-full py-2.5 px-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 backdrop-blur-md border border-white/30 ${
             isEasterEgg
               ? 'bg-purple-600/70 hover:bg-purple-700/80 text-white shadow-lg hover:shadow-purple-500/25'
               : 'bg-blue-600/70 hover:bg-blue-700/80 text-white shadow-lg hover:shadow-xl'
@@ -215,6 +222,47 @@ import modelVideo from './assets/hybrid_prototype_model_loop.mp4'
 import landscapeSanctuaryVideo from '/dbz_landscape_sanctuary_loop.mp4'
 import officeSpaceVideo from '/dbz_office_space_loop.mp4'
 import hybridGymVideo from '/anime_gym_loop.mp4'
+
+// FAQ Item Component
+const FAQItem = ({ question, answer }) => {
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <motion.div 
+      className="border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow"
+      whileHover={{ scale: 1.01 }}
+      transition={{ type: "spring", stiffness: 300 }}
+    >
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors"
+      >
+        <span className="text-lg font-medium text-gray-900 pr-4">{question}</span>
+        <motion.div
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <ChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0" />
+        </motion.div>
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <div className="px-6 pb-5 text-gray-600 leading-relaxed">
+              {answer}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  )
+}
 
 // Enhanced Particle Field Component with More Twinkles (from Public Deck)
 const ParticleField = () => {
@@ -1531,6 +1579,358 @@ function App() {
         </div>
       </motion.section>
 
+      {/* Diamond Tier - Ultra Premium Section */}
+      <motion.section 
+        className="py-20 px-6 max-w-6xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <div className="inline-flex items-center gap-3 mb-4">
+            <motion.div
+              animate={{ 
+                rotate: [0, 360],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{ 
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
+              💎
+            </motion.div>
+            <h2 className="text-4xl md:text-5xl font-light text-gray-900">
+              Diamond Tier
+            </h2>
+            <motion.div
+              animate={{ 
+                rotate: [360, 0],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{ 
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: 1.5
+              }}
+            >
+              💎
+            </motion.div>
+          </div>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Ultra-premium tier for discerning clients who demand the absolute pinnacle of luxury living.
+          </p>
+        </motion.div>
+
+        {/* Diamond Tier Configuration */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <div className="relative overflow-hidden">
+            {/* Animated Diamond Background */}
+            <div className="absolute inset-0 opacity-5">
+              <motion.div
+                className="absolute inset-0"
+                animate={{
+                  background: [
+                    "radial-gradient(circle at 20% 50%, #3b82f6 0%, transparent 50%)",
+                    "radial-gradient(circle at 80% 50%, #8b5cf6 0%, transparent 50%)",
+                    "radial-gradient(circle at 50% 20%, #06b6d4 0%, transparent 50%)",
+                    "radial-gradient(circle at 50% 80%, #3b82f6 0%, transparent 50%)",
+                    "radial-gradient(circle at 20% 50%, #3b82f6 0%, transparent 50%)"
+                  ]
+                }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              />
+            </div>
+
+            <div className="relative bg-gradient-to-r from-blue-600 via-purple-600 to-cyan-600 text-white p-8 rounded-t-lg">
+              <div className="flex items-center justify-between">
+                <h3 className="text-3xl font-bold">Diamond Tier - Ultra Premium Suite</h3>
+                <motion.div
+                  animate={{ 
+                    scale: [1, 1.2, 1],
+                    rotate: [0, 180, 360]
+                  }}
+                  transition={{ 
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                  className="text-4xl"
+                >
+                  💎
+                </motion.div>
+              </div>
+              <p className="text-blue-100 mt-2 text-lg">The pinnacle of hybrid living excellence</p>
+            </div>
+            
+            <div className="relative bg-white p-8 rounded-b-lg shadow-2xl border-l-4 border-r-4 border-b-4 border-gradient-to-r from-blue-500 to-purple-500">
+              <div className="grid md:grid-cols-2 gap-8">
+                {/* Premium Features */}
+                <div>
+                  <h4 className="text-2xl font-semibold mb-6 text-gray-900 flex items-center gap-2">
+                    <span className="text-2xl">✨</span>
+                    Ultra-Luxury Features
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <span className="text-blue-600 font-bold">🏠</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Master Suite with Private Ensuite</p>
+                        <p className="text-gray-600 text-sm">25-30% larger than Gold tier, premium location</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-purple-600 font-bold">🛏️</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Smart Sleep Technology</p>
+                        <p className="text-gray-600 text-sm">Sleep Number bed with tracking, Egyptian cotton linens</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-cyan-600 font-bold">🤖</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Personal AI Assistant</p>
+                        <p className="text-gray-600 text-sm">Voice control for entire room ecosystem</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-green-600 font-bold">📺</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Premium Entertainment Suite</p>
+                        <p className="text-gray-600 text-sm">55"+ OLED TV, premium streaming, fiber internet</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Concierge Services */}
+                <div>
+                  <h4 className="text-2xl font-semibold mb-6 text-gray-900 flex items-center gap-2">
+                    <span className="text-2xl">🎩</span>
+                    Concierge Services
+                  </h4>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <span className="text-yellow-600 font-bold">🧹</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Daily Housekeeping</p>
+                        <p className="text-gray-600 text-sm">Professional cleaning 6 days/week</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-red-600 font-bold">🍽️</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Premium Meal Service</p>
+                        <p className="text-gray-600 text-sm">3 gourmet meals/week + grocery delivery</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-indigo-600 font-bold">🎭</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Exclusive Experiences</p>
+                        <p className="text-gray-600 text-sm">Theater tickets, gallery openings, networking events</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="text-pink-600 font-bold">💼</span>
+                      <div>
+                        <p className="font-semibold text-gray-900">Personal Account Manager</p>
+                        <p className="text-gray-600 text-sm">Dedicated support + professional services access</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Pricing & Revenue Impact */}
+              <div className="mt-8 pt-8 border-t border-gray-200">
+                <div className="grid md:grid-cols-3 gap-6">
+                  <motion.div 
+                    className="text-center p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg border border-blue-200"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="text-3xl font-bold text-blue-600 mb-2">£3,750</div>
+                    <div className="text-gray-600 font-medium">Monthly Revenue</div>
+                    <div className="text-sm text-gray-500 mt-1">Ultra-premium positioning</div>
+                  </motion.div>
+                  <motion.div 
+                    className="text-center p-6 bg-gradient-to-br from-purple-50 to-cyan-50 rounded-lg border border-purple-200"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="text-3xl font-bold text-purple-600 mb-2">2x</div>
+                    <div className="text-gray-600 font-medium">Gold Tier Premium</div>
+                    <div className="text-sm text-gray-500 mt-1">Exceptional value proposition</div>
+                  </motion.div>
+                  <motion.div 
+                    className="text-center p-6 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-lg border border-cyan-200"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="text-3xl font-bold text-cyan-600 mb-2">Zone 1-2</div>
+                    <div className="text-gray-600 font-medium">Prime Locations</div>
+                    <div className="text-sm text-gray-500 mt-1">London's most desirable areas</div>
+                  </motion.div>
+                </div>
+              </div>
+
+              {/* Investor Appeal */}
+              <div className="mt-8 p-6 bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg border-l-4 border-blue-500">
+                <h5 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                  <span className="text-xl">📈</span>
+                  Investor Impact
+                </h5>
+                <div className="grid md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-gray-700"><strong>Higher Margins:</strong> Premium pricing with scalable service delivery</p>
+                    <p className="text-gray-700 mt-2"><strong>Brand Elevation:</strong> Positions entire portfolio as luxury lifestyle choice</p>
+                  </div>
+                  <div>
+                    <p className="text-gray-700"><strong>Lower Turnover:</strong> Luxury customers stay longer, reducing vacancy</p>
+                    <p className="text-gray-700 mt-2"><strong>Market Differentiation:</strong> Unique positioning in premium co-living space</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </motion.section>
+
+      {/* Investor FAQ Section */}
+      <motion.section 
+        className="py-20 px-6 max-w-4xl mx-auto snap-start"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <div className="inline-flex items-center gap-3 mb-4">
+            <motion.div
+              animate={{ 
+                rotate: [0, 360],
+                scale: [1, 1.1, 1]
+              }}
+              transition={{ 
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white text-xl"
+            >
+              ?
+            </motion.div>
+            <h2 className="text-4xl md:text-5xl font-light text-gray-900">
+              Investor Questions
+            </h2>
+          </div>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Get answers to key questions about investing in Hybrid Homes and our vision for the future of premium co-living.
+          </p>
+        </motion.div>
+
+        <motion.div 
+          className="space-y-4"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, staggerChildren: 0.1 }}
+          viewport={{ once: true }}
+        >
+          {[
+            {
+              question: "What are the expected returns for Hybrid Homes investors?",
+              answer: "Our investment model targets 8-12% annual returns through premium rental yields. With Gold Tier at £1,850/month and Diamond Tier at £3,750/month, properties generate £5,050+ monthly revenue. After management costs and 5% void allowance, investors see strong net returns significantly above traditional rental properties."
+            },
+            {
+              question: "How does the three-tier pricing model maximize revenue?",
+              answer: "Our tiered approach captures different market segments: Silver Tier (£1,600) for value-conscious renters, Gold Tier (£1,850) for premium seekers, and Diamond Tier (£3,750) for luxury clients. This diversification reduces vacancy risk while maximizing revenue per property through strategic positioning across price points."
+            },
+            {
+              question: "What makes Hybrid Homes a lower-risk investment than traditional rentals?",
+              answer: "Multiple revenue streams per property reduce vacancy impact, premium positioning attracts stable long-term tenants, and our FlowLight system creates community engagement that increases retention. The luxury tiers particularly show lower turnover, with Diamond Tier clients typically staying 18+ months."
+            },
+            {
+              question: "When will the first properties be available for investment?",
+              answer: "Q1 2026 launch with initial portfolio of 5-10 properties in London Zones 2-4. We're currently securing prime locations and finalizing partnerships with property developers. Early investors get first access to property selection and preferred investment terms."
+            },
+            {
+              question: "How scalable is the Hybrid Homes investment model?",
+              answer: "Highly scalable through standardized systems: FlowLight technology, tier configurations, and management processes can be replicated across properties. Target 50+ properties by 2027, with expansion into other UK cities. Each property follows proven revenue optimization model."
+            },
+            {
+              question: "What ongoing management is required from investors?",
+              answer: "Minimal hands-on involvement required. Hybrid Homes handles all tenant management, maintenance, FlowLight system operation, and tier transitions. Investors receive monthly reports and quarterly reviews. Our professional management team ensures consistent service delivery and revenue optimization."
+            },
+            {
+              question: "How does the Diamond Tier justify its premium pricing?",
+              answer: "Diamond Tier delivers concierge-level services: daily housekeeping, premium meal delivery, exclusive experiences, and personal account management. Located in Zone 1-2 with luxury furnishings and smart technology. Target market includes investment bankers, consultants, and international executives who value convenience over cost."
+            },
+            {
+              question: "What's the minimum investment and expected commitment period?",
+              answer: "Minimum investment varies by property size and location, typically £150,000-£250,000 for deposit and refurbishment. Recommended 3-5 year commitment to maximize returns through market appreciation and rental optimization. Early exit options available with 6-month notice period."
+            }
+          ].map((faq, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <FAQItem question={faq.question} answer={faq.answer} />
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Still Have Questions CTA */}
+        <motion.div 
+          className="mt-16 text-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl p-8 border border-gray-200">
+            <h3 className="text-2xl font-semibold text-gray-900 mb-4">
+              Ready to Invest?
+            </h3>
+            <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
+              Join our exclusive investor network and get first access to premium Hybrid Homes investment opportunities.
+            </p>
+            <motion.button
+              onClick={() => scrollToSection('waitlist-section')}
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition-all duration-300"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <TrendingUp className="w-5 h-5" />
+              Join Investor Network
+            </motion.button>
+          </div>
+        </motion.div>
+      </motion.section>
+
       {/* Investor Information */}
       <motion.section 
         id="investor-section"
@@ -1639,6 +2039,129 @@ function App() {
             </a>
           </Button>
         </div>
+      </motion.section>
+
+      {/* Scaling Roadmap Section - THE FIRE! */}
+      <motion.section 
+        className="py-20 px-6 max-w-7xl mx-auto snap-start bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
+        >
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 200 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-3 mb-6"
+          >
+            <motion.div
+              animate={{ 
+                rotate: [0, 360],
+                scale: [1, 1.2, 1]
+              }}
+              transition={{ 
+                duration: 3,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white shadow-lg"
+            >
+              <Rocket className="w-8 h-8" />
+            </motion.div>
+          </motion.div>
+          
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-green-600 bg-clip-text text-transparent">
+            The Climb: From One Home to One Hundred
+          </h2>
+          <p className="text-xl text-gray-700 max-w-4xl mx-auto leading-relaxed mb-4">
+            A bold, scalable model that blends high-quality co-living with strong financial fundamentals.
+          </p>
+          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+            This is how we turn £5 million into a design-led, cashflow-positive portfolio.
+          </p>
+        </motion.div>
+
+        <ScalingRoadmap />
+
+        {/* Key Decision Frameworks */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          viewport={{ once: true }}
+          className="mt-16 grid md:grid-cols-2 gap-8"
+        >
+          <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-blue-200">
+            <h3 className="text-2xl font-bold mb-6 flex items-center">
+              <CheckCircle className="w-6 h-6 mr-3 text-green-600" />
+              Strategic Decision Points
+            </h3>
+            <div className="space-y-4">
+              <div className="p-4 bg-blue-50 rounded-lg">
+                <h4 className="font-semibold text-blue-900 mb-2">When to Build Tech Platform?</h4>
+                <p className="text-sm text-gray-700">Sweet spot: 10-20 homes. Enough scale to justify investment, early enough to integrate smoothly.</p>
+              </div>
+              <div className="p-4 bg-purple-50 rounded-lg">
+                <h4 className="font-semibold text-purple-900 mb-2">When to Take Investors?</h4>
+                <p className="text-sm text-gray-700">Bootstrap 1-10 homes, seed funding 10-30 homes. Take investment to unlock the next stage, not just to grow faster.</p>
+              </div>
+              <div className="p-4 bg-green-50 rounded-lg">
+                <h4 className="font-semibold text-green-900 mb-2">When to Expand Cities?</h4>
+                <p className="text-sm text-gray-700">Sweet spot: 50-100 homes. Operational systems proven, brand established, capital available.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-orange-200">
+            <h3 className="text-2xl font-bold mb-6 flex items-center">
+              <AlertCircle className="w-6 h-6 mr-3 text-orange-600" />
+              Risk Mitigation
+            </h3>
+            <div className="space-y-4">
+              <div className="p-4 bg-red-50 rounded-lg">
+                <h4 className="font-semibold text-red-900 mb-2">Scaling Too Fast</h4>
+                <p className="text-sm text-gray-700">Solution: Pause growth, fix operations, return to core values before expanding further.</p>
+              </div>
+              <div className="p-4 bg-yellow-50 rounded-lg">
+                <h4 className="font-semibold text-yellow-900 mb-2">Losing the Vibe</h4>
+                <p className="text-sm text-gray-700">Solution: Reinforce Hybrid DNA framework, invest heavily in community management.</p>
+              </div>
+              <div className="p-4 bg-orange-50 rounded-lg">
+                <h4 className="font-semibold text-orange-900 mb-2">Cash Flow Crunch</h4>
+                <p className="text-sm text-gray-700">Solution: Tighten financial controls, delay expansion, seek bridge funding if needed.</p>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Call to Action */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-12 text-white"
+        >
+          <h3 className="text-3xl md:text-4xl font-bold mb-4">Ready to Scale Hybrid Homes?</h3>
+          <p className="text-xl mb-8 opacity-90">
+            Join us in revolutionizing the rental market with design-led, profitable properties.
+          </p>
+          <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
+            <a href="mailto:build@archextension.co.uk" className="flex items-center">
+              Discuss Investment Opportunity
+              <ExternalLink className="ml-2" size={20} />
+            </a>
+          </Button>
+        </motion.div>
       </motion.section>
 
       {/* Enhanced Future Concepts with all 12 images */}
