@@ -959,9 +959,12 @@ function App() {
           >
             <Button 
               size="lg" 
-              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 text-lg font-medium rounded-full border-2 border-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="glass-button text-white px-8 py-4 text-lg font-medium rounded-2xl border border-white/20 apple-transition"
               style={{
-                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+                background: 'linear-gradient(135deg, rgba(59, 130, 246, 0.6) 0%, rgba(139, 92, 246, 0.6) 100%)',
+                backdropFilter: 'blur(20px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                boxShadow: '0 8px 32px rgba(59, 130, 246, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
               }}
               onClick={() => {
                 setFormType('investor');
@@ -974,9 +977,12 @@ function App() {
             
             <Button 
               size="md" 
-              className="bg-purple-600/70 hover:bg-purple-700/80 backdrop-blur-md border-2 border-white/30 text-white px-6 py-3 text-base font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="glass-button text-white px-6 py-3 text-base font-medium rounded-2xl border border-white/20 apple-transition"
               style={{
-                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+                background: 'rgba(168, 85, 247, 0.5)',
+                backdropFilter: 'blur(20px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                boxShadow: '0 8px 32px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
               }}
               onClick={() => setShowWaitlistForm(true)}
             >
@@ -986,9 +992,12 @@ function App() {
             
             <Button 
               size="lg" 
-              className="bg-gradient-to-r from-green-600 to-teal-600 hover:from-green-700 hover:to-teal-700 text-white px-8 py-4 text-lg font-medium rounded-full border-2 border-white shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="glass-button text-white px-8 py-4 text-lg font-medium rounded-2xl border border-white/20 apple-transition"
               style={{
-                boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
+                background: 'linear-gradient(135deg, rgba(22, 163, 74, 0.6) 0%, rgba(20, 184, 166, 0.6) 100%)',
+                backdropFilter: 'blur(20px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                boxShadow: '0 8px 32px rgba(20, 184, 166, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2)'
               }}
               onClick={() => {
                 // Create a mock PDF download
@@ -1058,7 +1067,7 @@ function App() {
           transition={{ duration: 0.6, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <Card className="border border-gray-200 shadow-lg bg-white">
+          <Card className="glass-card border border-white/20 shadow-xl apple-transition apple-hover">
             <CardContent className="p-8 text-center">
               <Home className="w-12 h-12 text-gray-700 mx-auto mb-4" />
               <h3 className="text-xl font-medium text-gray-900 mb-3">Natural Materials</h3>
@@ -1066,7 +1075,7 @@ function App() {
             </CardContent>
           </Card>
           
-          <Card className="border border-gray-200 shadow-lg bg-white">
+          <Card className="glass-card border border-white/20 shadow-xl apple-transition apple-hover">
             <CardContent className="p-8 text-center">
               <Briefcase className="w-12 h-12 text-gray-700 mx-auto mb-4" />
               <h3 className="text-xl font-medium text-gray-900 mb-3">Work-Life Integration</h3>
@@ -1074,7 +1083,7 @@ function App() {
             </CardContent>
           </Card>
           
-          <Card className="border border-gray-200 shadow-lg bg-white">
+          <Card className="glass-card border border-white/20 shadow-xl apple-transition apple-hover">
             <CardContent className="p-8 text-center">
               <Users className="w-12 h-12 text-gray-700 mx-auto mb-4" />
               <h3 className="text-xl font-medium text-gray-900 mb-3">Functional Storage</h3>
@@ -1333,7 +1342,11 @@ function App() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2 border-yellow-400 shadow-xl bg-gradient-to-br from-yellow-50 to-yellow-100">
+            <Card className="glass-card border-2 border-yellow-400/30 shadow-xl apple-transition apple-hover" style={{
+              background: 'linear-gradient(135deg, rgba(254, 249, 195, 0.4) 0%, rgba(254, 240, 138, 0.4) 100%)',
+              backdropFilter: 'blur(16px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(16px) saturate(180%)'
+            }}>
               <CardHeader className="text-center pb-4">
                 <div className="bg-gradient-to-r from-yellow-400 to-yellow-500 text-white px-4 py-2 rounded-full inline-block mb-4">
                   <CardTitle className="text-3xl font-light">Gold Tier</CardTitle>
@@ -1381,7 +1394,11 @@ function App() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <Card className="border-2 border-gray-400 shadow-xl bg-gradient-to-br from-gray-50 to-gray-100">
+            <Card className="glass-card border-2 border-gray-400/30 shadow-xl apple-transition apple-hover" style={{
+              background: 'linear-gradient(135deg, rgba(249, 250, 251, 0.4) 0%, rgba(229, 231, 235, 0.4) 100%)',
+              backdropFilter: 'blur(16px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(16px) saturate(180%)'
+            }}>
               <CardHeader className="text-center pb-4">
                 <div className="bg-gradient-to-r from-gray-400 to-gray-500 text-white px-4 py-2 rounded-full inline-block mb-4">
                   <CardTitle className="text-3xl font-light">Silver Tier</CardTitle>
@@ -1964,7 +1981,7 @@ function App() {
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <Card>
+          <Card className="glass-card border border-white/20 apple-transition apple-hover">
             <CardHeader>
               <CardTitle>Property Investment Model</CardTitle>
             </CardHeader>
@@ -1990,7 +2007,7 @@ function App() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="glass-card border border-white/20 apple-transition apple-hover">
             <CardHeader>
               <CardTitle>Revenue Breakdown</CardTitle>
             </CardHeader>
@@ -2017,7 +2034,7 @@ function App() {
           </Card>
         </div>
 
-        <Card className="mb-8">
+        <Card className="glass-card border border-white/20 apple-transition apple-hover mb-8">
           <CardHeader>
             <CardTitle>Annual Returns</CardTitle>
           </CardHeader>
@@ -2042,7 +2059,13 @@ function App() {
         <div className="text-center">
           <Button 
             size="lg" 
-            className="bg-gray-900 text-white hover:bg-gray-800"
+            className="glass-button text-white apple-transition"
+            style={{
+              background: 'rgba(17, 24, 39, 0.7)',
+              backdropFilter: 'blur(20px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+            }}
             onClick={() => {
               setFormType('investor');
               setShowInvestorForm(true);
@@ -2172,7 +2195,13 @@ function App() {
           </p>
           <Button 
             size="lg" 
-            className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+            className="glass-button text-white px-8 py-4 text-lg font-semibold apple-transition"
+            style={{
+              background: 'rgba(255, 255, 255, 0.2)',
+              backdropFilter: 'blur(20px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+              boxShadow: '0 8px 32px rgba(255, 255, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.3)'
+            }}
             onClick={() => {
               setFormType('investor');
               setShowInvestorForm(true);
@@ -2358,7 +2387,13 @@ function App() {
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                 <Button 
                   size="lg" 
-                  className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  className="glass-button text-white px-8 py-4 text-lg font-medium rounded-2xl apple-transition"
+                  style={{
+                    background: 'rgba(17, 24, 39, 0.7)',
+                    backdropFilter: 'blur(20px) saturate(180%)',
+                    WebkitBackdropFilter: 'blur(20px) saturate(180%)',
+                    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
+                  }}
                   onClick={() => {
                     setFormType('investor');
                     setShowInvestorForm(true);
