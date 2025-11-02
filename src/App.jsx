@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Button } from '@/components/ui/button.jsx'
 import AnimatedCTAButton from './components/AnimatedCTAButton.jsx'
 import ScalingRoadmap from './components/ScalingRoadmap.jsx'
+import InvestorForm from './components/InvestorForm.jsx'
+import WaitlistForm from './components/WaitlistForm.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx'
 import { Badge } from '@/components/ui/badge.jsx'
 import { ChevronLeft, ChevronRight, X, ExternalLink, Linkedin, Home, Briefcase, Users, ChevronDown, Heart, Mail, CheckCircle, TrendingUp, Building, Rocket, Smartphone, Wifi, Clock, AlertCircle, Minus, BarChart3, RefreshCw, Download } from 'lucide-react'
@@ -14,7 +16,7 @@ import './App.css'
 import sleekInteriorsLoop from './assets/sleek_interiors_loop.mp4'
 
 // Enhanced Hybrid Popup Component with Video Background
-const HybridPopup = () => {
+const HybridPopup = ({ setShowWaitlistForm }) => {
   const [isVisible, setIsVisible] = useState(false)
   const [isEasterEgg, setIsEasterEgg] = useState(false)
   const [keyBuffer, setKeyBuffer] = useState('')
@@ -120,8 +122,8 @@ const HybridPopup = () => {
           {/* CTA Button with Frosted Glass Effect */}
           <button 
             onClick={() => {
-              scrollToSection('waitlist-section');
-              setShowPopup(false);
+              setShowWaitlistForm(true);
+              setIsVisible(false);
             }}
             className={`w-full py-2.5 px-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 backdrop-blur-md border border-white/30 ${
             isEasterEgg
@@ -735,6 +737,9 @@ function App() {
   const [email, setEmail] = useState('')
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [showInvestorForm, setShowInvestorForm] = useState(false)
+  const [showWaitlistForm, setShowWaitlistForm] = useState(false)
+  const [formType, setFormType] = useState('investor')
   
 
 
@@ -958,7 +963,10 @@ function App() {
               style={{
                 boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
               }}
-              onClick={() => scrollToSection('investor-section')}
+              onClick={() => {
+                setFormType('investor');
+                setShowInvestorForm(true);
+              }}
             >
               <TrendingUp className="mr-2 h-5 w-5" />
               Invest in Hybrid Homes
@@ -970,7 +978,7 @@ function App() {
               style={{
                 boxShadow: '0 0 20px rgba(255, 255, 255, 0.5), 0 0 40px rgba(255, 255, 255, 0.3), 0 0 60px rgba(255, 255, 255, 0.1)'
               }}
-              onClick={() => scrollToSection('waitlist-section')}
+              onClick={() => setShowWaitlistForm(true)}
             >
               <Heart className="mr-2 h-4 w-4" />
               Join the Waitlist
@@ -2032,11 +2040,18 @@ function App() {
         </Card>
 
         <div className="text-center">
-          <Button size="lg" className="bg-gray-900 text-white hover:bg-gray-800">
-            <a href="mailto:build@archextension.co.uk" className="flex items-center">
+          <Button 
+            size="lg" 
+            className="bg-gray-900 text-white hover:bg-gray-800"
+            onClick={() => {
+              setFormType('investor');
+              setShowInvestorForm(true);
+            }}
+          >
+            <div className="flex items-center">
               Discuss Investment Opportunity
               <ExternalLink className="ml-2" size={16} />
-            </a>
+            </div>
           </Button>
         </div>
       </motion.section>
@@ -2155,11 +2170,18 @@ function App() {
           <p className="text-xl mb-8 opacity-90">
             Join us in revolutionizing the rental market with design-led, profitable properties.
           </p>
-          <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold">
-            <a href="mailto:build@archextension.co.uk" className="flex items-center">
+          <Button 
+            size="lg" 
+            className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+            onClick={() => {
+              setFormType('investor');
+              setShowInvestorForm(true);
+            }}
+          >
+            <div className="flex items-center">
               Discuss Investment Opportunity
               <ExternalLink className="ml-2" size={20} />
-            </a>
+            </div>
           </Button>
         </motion.div>
       </motion.section>
@@ -2337,8 +2359,12 @@ function App() {
                 <Button 
                   size="lg" 
                   className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  onClick={() => {
+                    setFormType('investor');
+                    setShowInvestorForm(true);
+                  }}
                 >
-                  <a href="mailto:build@archextension.co.uk">Discuss Investment Opportunity</a>
+                  Discuss Investment Opportunity
                 </Button>
                 
                 <Button 
@@ -2790,7 +2816,18 @@ function App() {
       </AnimatePresence>
       
       {/* Hybrid Popup with Easter Egg */}
-      <HybridPopup />
+      <HybridPopup setShowWaitlistForm={setShowWaitlistForm} />
+      
+      {/* Form Popups */}
+      <InvestorForm 
+        isOpen={showInvestorForm} 
+        onClose={() => setShowInvestorForm(false)} 
+        type={formType}
+      />
+      <WaitlistForm 
+        isOpen={showWaitlistForm} 
+        onClose={() => setShowWaitlistForm(false)} 
+      />
     </div>
   )
 }
